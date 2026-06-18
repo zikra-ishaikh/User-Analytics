@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CausalStore - Mock E-Commerce Shop</title>
+  <!-- Load Google Fonts (Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --primary-color: #6366f1;
+      --primary-hover: #4f46e5;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --muted-text: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-link.active {
+      background-color: rgba(99, 102, 241, 0.1);
+      color: var(--primary-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home View Styling */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #e0e7ff 0%, #e879f9 100%);
+      border-radius: 16px;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #1e1b4b;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      color: #312e81;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      margin-left: 1rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(99, 102, 241, 0.05);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .card-buttons button {
+      flex: 1;
+      padding: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      border-radius: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: 2px solid var(--primary-color);
+    }
+
+    /* Toast Alert */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: #10b981;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="navigateTo('home')">CausalStore</div>
+    <nav>
+      <div class="nav-link active" id="nav-home" onclick="navigateTo('home')">Home</div>
+      <div class="nav-link" id="nav-products" onclick="navigateTo('products')">Products</div>
+      <div class="nav-link" id="nav-contact" onclick="navigateTo('contact')">Contact Us</div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page-section active">
+      <div class="hero">
+        <h1>Smart Analytics Testing Playground</h1>
+        <p>Interact with this page to generate page views, button clicks, and custom coordinates. Watch them display live on the dashboard!</p>
+        <div>
+          <button class="btn" onclick="navigateTo('products')">Explore Products</button>
+          <button class="btn btn-secondary" onclick="showToast('Special discount unlocked!')">Claim Offer</button>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom: 1.5rem;">Feature Highlights</h2>
+      <div class="grid">
+        <div class="card" style="min-height: auto;">
+          <h3>Real-time Tracking</h3>
+          <p style="color: var(--muted-text); margin: 1rem 0;">Every click and navigation registers immediately to the server.</p>
+          <button class="btn" style="width: 100%;" onclick="showToast('Subscribed to newsletter!')">Subscribe</button>
+        </div>
+        <div class="card" style="min-height: auto;">
+          <h3>Interactive Elements</h3>
+          <p style="color: var(--muted-text); margin: 1rem 0;">Clicking buttons captures coordinates pageX, pageY and screen dimensions.</p>
+          <button class="btn" style="width: 100%;" onclick="showToast('Thank you for your rating!')">Rate 5 Stars ⭐</button>
+        </div>
+        <div class="card" style="min-height: auto;">
+          <h3>Dashboard Heatmap</h3>
+          <p style="color: var(--muted-text); margin: 1rem 0;">Toggle page selections in the dashboard to see density maps of clicks.</p>
+          <button class="btn btn-secondary" style="width: 100%;" onclick="navigateTo('contact')">Get Support</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="page-products" class="page-section">
+      <h2 style="margin-bottom: 2rem;">Our Products</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Headphones">
+            <div class="card-title">Wireless Headphones</div>
+            <p style="color: var(--muted-text); margin-bottom: 1rem;">Experience premium audio quality with noise cancellation.</p>
+          </div>
+          <div>
+            <div class="card-price">$199.99</div>
+            <div class="card-buttons">
+              <button class="btn" onclick="showToast('Added Wireless Headphones to cart!')">Add to Cart</button>
+              <button class="btn btn-secondary" onclick="showToast('Viewing Wireless Headphones details')">Quick View</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Watch">
+            <div class="card-title">Minimalist Watch</div>
+            <p style="color: var(--muted-text); margin-bottom: 1rem;">Elegant timepieces designed for the modern minimal professional.</p>
+          </div>
+          <div>
+            <div class="card-price">$129.50</div>
+            <div class="card-buttons">
+              <button class="btn" onclick="showToast('Added Minimalist Watch to cart!')">Add to Cart</button>
+              <button class="btn btn-secondary" onclick="showToast('Viewing Minimalist Watch details')">Quick View</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80" alt="Sunglasses">
+            <div class="card-title">Retro Sunglasses</div>
+            <p style="color: var(--muted-text); margin-bottom: 1rem;">Protect your eyes with vintage hand-crafted polarization.</p>
+          </div>
+          <div>
+            <div class="card-price">$79.99</div>
+            <div class="card-buttons">
+              <button class="btn" onclick="showToast('Added Retro Sunglasses to cart!')">Add to Cart</button>
+              <button class="btn btn-secondary" onclick="showToast('Viewing Retro Sunglasses details')">Quick View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page-section">
+      <h2 style="text-align: center; margin-bottom: 2rem;">Get in Touch</h2>
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="How can we help you today?"></textarea>
+        </div>
+        <button class="btn" style="width: 100%;" onclick="submitForm(event)">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Notification Toast</div>
+
+  <!-- Load client tracking script -->
+  <script src="../tracker/tracker.js" data-api-url="http://localhost:5000"></script>
+
+  <script>
+    // SPA simulated routing using history state
+    function navigateTo(pageId) {
+      // Update UI active state
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.getElementById('nav-' + pageId).classList.add('active');
+
+      // Update URL hash to trigger history routing in tracker.js
+      const currentPath = window.location.pathname;
+      history.pushState(null, '', currentPath + '#' + pageId);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.innerText = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      showToast('Form submitted successfully!');
+      // Clear inputs
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+    }
+
+    // Handle initial hash navigation
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.substring(1);
+      if (hash && ['home', 'products', 'contact'].includes(hash)) {
+        navigateTo(hash);
+      }
+    });
+  </script>
+</body>
+</html>
