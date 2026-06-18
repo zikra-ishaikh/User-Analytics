@@ -6,6 +6,14 @@ It tracks user interactions (`page_view` and `click` events with coordinate mapp
 
 ---
 
+## 🔗 Live Deployments
+
+- **Live Demo Page (with Tracker)**: [https://zikra-ishaikh.github.io/User-Analytics/demo/index.html](https://zikra-ishaikh.github.io/User-Analytics/demo/index.html)
+- **Analytics Dashboard**: [https://user-analytics-puce.vercel.app](https://user-analytics-puce.vercel.app)
+- **Hosted Backend API**: [https://user-analytics-h9q2.onrender.com](https://user-analytics-h9q2.onrender.com)
+
+---
+
 ## 🚀 Setup & Execution Guide
 
 ### Prerequisites
